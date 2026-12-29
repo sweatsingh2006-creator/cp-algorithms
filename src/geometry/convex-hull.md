@@ -11,11 +11,9 @@ In this article we will discuss the problem of constructing a convex hull from a
 Consider $N$ points given on a plane, and the objective is to generate a convex hull, i.e. the smallest
 convex polygon that contains all the given points.
 
-We will see the **Graham's scan** algorithm published in 1972 by Graham, and
-also the **Monotone chain** algorithm published in 1979 by Andrew. Both
-are $\mathcal{O}(N \log N)$, and are asymptotically optimal (as it is proven that there
-is no algorithm asymptotically better), with the exception of a few problems where
-parallel or online processing is involved.
+We will see the **Graham's scan** algorithm published in 1972 by Graham, and also the **Monotone chain** algorithm published in 1979 by Andrew. Both algorithms have a time complexity of $\mathcal{O}(N \log N)$, which is asymptotically optimal in the worst case.
+
+However, this bound does not account for the number of vertices $H$ in the resulting convex hull. The **Kirkpatrick–Seidel** algorithm uses an output-sensitive approach and achieves a time complexity of $\mathcal{O}(N \log H)$, where $H$ is the number of vertices in the convex hull. This provides an asymptotically optimal output-sensitive bound, which can be better when $H$ is significantly smaller than $N$.
 
 ## Graham's scan Algorithm
 The algorithm first finds the bottom-most point $P_0$. If there are multiple points
